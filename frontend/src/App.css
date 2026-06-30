@@ -21,6 +21,13 @@ body {
   height: 100vh;
 }
 
+/* Когда внутри чат — снимаем центрирование */
+.app-container:has(.chat-container) {
+  display: block;
+  padding: 0;
+  margin: 0;
+}
+
 /* ===== Стеклянная панель для регистрации/входа ===== */
 .glass-panel {
   background: rgba(255, 255, 255, 0.08);
@@ -114,235 +121,958 @@ body {
   font-size: 14px;
 }
 
-/*  Чат  */
+/* ==========================================================================
+   ===== CHAT UI — LIGHT PASTEL THEME (MATCHING MOCKUP) ===================
+   ========================================================================== */
+
 .chat-container {
   display: flex;
-  width: 90vw;
-  max-width: 1200px;
-  height: 85vh;
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-radius: 48px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd6ea 0%, #fff5fa 45%, #d8fff4 100%);
   overflow: hidden;
-  color: white;
+  color: #3d3545;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* Левая панель */
+/* === ЛЕВАЯ ПАНЕЛЬ: САЙДБАР === */
 .contacts-panel {
-  width: 280px;
-  background: rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(8px);
-  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  width: 300px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 182, 218, 0.25);
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  height: 100%;
 }
 
-.contacts-header {
-  padding: 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+/* Верхняя секция сайдбара */
+.sidebar-top {
+  padding: 22px 18px 16px;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 14px;
+  border-bottom: 1px solid rgba(255, 182, 218, 0.15);
+}
+
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 2px;
+}
+
+.brand-logo {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #ff6cb7 0%, #fd79a8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: 'Fredoka', system-ui, sans-serif;
+}
+
+.brand-badge {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: rgba(255, 108, 183, 0.12);
+  padding: 2px 7px;
+  border-radius: 20px;
+  color: #ff6cb7;
+  letter-spacing: 0.5px;
+}
+
+/* Поиск */
+.search-input-wrapper {
+  position: relative;
+  display: flex;
   align-items: center;
 }
 
-.contacts-header h2 {
-  font-weight: 500;
-  font-size: 20px;
+.search-icon {
+  position: absolute;
+  left: 14px;
+  width: 16px;
+  height: 16px;
+  color: #c5b8ce;
+  pointer-events: none;
 }
 
-.logout-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border: none;
-  border-radius: 30px;
-  padding: 6px 16px;
-  color: white;
-  cursor: pointer;
-  font-size: 14px;
-  transition: 0.2s;
-}
-.logout-btn:hover {
-  background: rgba(255, 80, 80, 0.3);
-}
-
-.search-box {
-  padding: 12px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
 .search-box input {
   width: 100%;
-  padding: 10px 16px;
-  border: none;
-  border-radius: 30px;
-  background: rgba(255, 255, 255, 0.06);
-  color: white;
-  font-size: 15px;
-  outline: 1px solid rgba(255, 255, 255, 0.1);
-}
-.search-box input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
-}
-.search-box input:focus {
-  outline: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 11px 14px 11px 40px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #3d3545;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
 }
 
+.search-box input::placeholder {
+  color: #c5b8ce;
+}
+
+.search-box input:focus {
+  border-color: #ffb5da;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 181, 218, 0.2);
+}
+
+/* Названия секций в списке */
+.list-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #c5b8ce;
+  letter-spacing: 0.8px;
+  padding: 14px 20px 6px;
+}
+
+/* Средняя часть: Основной список */
 .contacts-list {
   flex: 1;
-  padding: 10px 0;
   overflow-y: auto;
+  padding-bottom: 8px;
+}
+
+.contacts-list::-webkit-scrollbar {
+  width: 4px;
+}
+.contacts-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 182, 218, 0.3);
+  border-radius: 10px;
 }
 
 .contact-item {
-  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
   cursor: pointer;
-  transition: 0.15s;
-  border-left: 3px solid transparent;
+  transition: all 0.18s ease;
+  position: relative;
+  border-radius: 12px;
+  margin: 2px 8px;
 }
+
 .contact-item:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 182, 218, 0.12);
 }
+
 .contact-item.active {
-  background: rgba(255, 255, 255, 0.08);
-  border-left-color: #7eb8ff;
+  background: rgba(255, 182, 218, 0.22);
+}
+
+.contact-item.active::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 20%;
+  height: 60%;
+  width: 3px;
+  background: linear-gradient(180deg, #ff6cb7, #ffb5da);
+  border-radius: 0 4px 4px 0;
+}
+
+/* Круглые аватарки */
+.contact-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  color: #ffffff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(108, 92, 231, 0.2);
+}
+
+.global-chat-avatar {
+  background: linear-gradient(135deg, #ffa6d5, #ff6cb7) !important;
+  box-shadow: 0 4px 10px rgba(255, 108, 183, 0.25) !important;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contact-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #3d3545;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact-status {
+  font-size: 12px;
+  color: #b0a6bc;
+  margin-top: 1px;
+}
+
+.contact-status.online {
+  color: #3dbf9a;
 }
 
 .no-contacts {
   padding: 20px;
+  font-size: 13px;
+  color: #c5b8ce;
   text-align: center;
-  opacity: 0.5;
-  font-size: 14px;
 }
 
-/* Правая панель */
+/* Нижняя секция сайдбара: Профиль Юзера */
+.sidebar-user-profile {
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.4);
+  border-top: 1px solid rgba(255, 182, 218, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.user-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.current-user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffa6d5, #ff6cb7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: white;
+  box-shadow: 0 3px 8px rgba(255, 108, 183, 0.3);
+}
+
+.current-user-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.current-user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3d3545;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.current-user-meta {
+  font-size: 11px;
+  color: #b0a6bc;
+}
+
+/* Кнопки действий (иконки) */
+.icon-action-btn {
+  background: none;
+  border: none;
+  color: #c5b8ce;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.icon-action-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.icon-action-btn:hover {
+  background: rgba(255, 182, 218, 0.15);
+  color: #ff6cb7;
+}
+
+.logout-trigger:hover {
+  background: rgba(235, 77, 112, 0.1);
+  color: #eb4d70;
+}
+
+
+/* === ПРАВАЯ ПАНЕЛЬ: ОКНО ОПЕРАТИВНОГО ЧАТА === */
 .chat-panel {
   flex: 1;
   display: flex;
   flex-direction: column;
-  background: rgba(0, 0, 0, 0.1);
+  background: transparent;
   min-width: 0;
+  height: 100%;
 }
 
+/* Шапка чата */
 .chat-header {
-  padding: 16px 24px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  font-size: 18px;
-  font-weight: 500;
-  background: rgba(0, 0, 0, 0.1);
+  padding: 16px 28px;
+  border-bottom: 1px solid rgba(255, 182, 218, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
+.active-chat-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #3d3545;
+}
+
+.active-chat-status {
+  font-size: 12px;
+  color: #b0a6bc;
+  margin-top: 2px;
+}
+
+/* Зона сообщений */
 .messages-area {
   flex: 1;
-  padding: 20px;
+  padding: 24px 28px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background: rgba(0, 0, 0, 0.05);
 }
 
-/* Контейнер для каждого сообщения */
+/* Кастомизация скроллбара */
+.messages-area::-webkit-scrollbar {
+  width: 5px;
+}
+.messages-area::-webkit-scrollbar-thumb {
+  background: rgba(255, 182, 218, 0.3);
+  border-radius: 10px;
+}
+
+/* Строка сообщения */
 .message-wrapper {
   display: flex;
-  flex-direction: column;
-  max-width: 80%;
+  gap: 10px;
+  max-width: 70%;
 }
 
 .my-message-wrapper {
   align-self: flex-end;
-  align-items: flex-end;
+  flex-direction: row-reverse;
 }
 
 .other-message-wrapper {
   align-self: flex-start;
-  align-items: flex-start;
 }
 
-/* Шапка сообщения (эмодзи + ник + время) */
-.message-header {
+/* Буква-аватарка рядом с чужими сообщениями */
+.msg-avatar-letter {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a29bfe, #6c5ce7);
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  margin-bottom: 4px;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  flex-shrink: 0;
+  margin-top: 18px;
 }
 
-.msg-emoji {
-  font-size: 16px;
-  line-height: 1;
+.message-bubble-container {
+  display: flex;
+  flex-direction: column;
 }
 
 .msg-username {
-  font-weight: 600;
-  opacity: 0.8;
-}
-
-.msg-time {
   font-size: 11px;
-  opacity: 0.5;
-  margin-left: 6px;
+  font-weight: 600;
+  color: #b0a6bc;
+  margin-left: 4px;
+  margin-bottom: 3px;
 }
 
-/* Само сообщение (кружок) */
+/* Облачко сообщения */
 .message-bubble {
-  padding: 8px 14px;
+  padding: 11px 16px;
   border-radius: 18px;
-  font-size: 15px;
-  line-height: 1.4;
-  word-wrap: break-word;
-  background: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: break-word;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
 
 .my-bubble {
-  background: rgba(126, 184, 255, 0.25);
-  border-bottom-right-radius: 4px;
+  background: rgba(255, 209, 232, 0.6);
+  border-top-right-radius: 4px;
+  color: #3d3545;
+  box-shadow: 0 2px 8px rgba(255, 108, 183, 0.12);
 }
 
 .other-bubble {
-  background: rgba(255, 255, 255, 0.08);
-  border-bottom-left-radius: 4px;
+  background: rgba(255, 255, 255, 0.75);
+  border-top-left-radius: 4px;
+  color: #3d3545;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
-/* Поле ввода */
+.msg-text {
+  margin: 0;
+}
+
+.msg-time {
+  font-size: 10px;
+  color: #b0a6bc;
+  align-self: flex-end;
+  margin-top: 2px;
+}
+
+
+/* === НИЖНЯЯ ПАНЕЛЬ С СОВРЕМЕННЫМ ИНПУТОМ === */
 .input-area {
-  padding: 16px 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 16px 28px 24px;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 182, 218, 0.2);
+}
+
+.input-field-container {
   display: flex;
-  gap: 12px;
-  background: rgba(0, 0, 0, 0.1);
+  align-items: center;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 182, 218, 0.3);
+  border-radius: 16px;
+  padding: 6px 8px 6px 12px;
+  gap: 10px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 10px rgba(255, 108, 183, 0.06);
 }
 
-.input-area input {
-  flex: 1;
-  padding: 12px 20px;
-  border: none;
-  border-radius: 60px;
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(4px);
-  color: white;
-  font-size: 16px;
-  outline: 1px solid rgba(255, 255, 255, 0.1);
-}
-.input-area input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
-}
-.input-area input:focus {
-  outline: 1px solid rgba(255, 255, 255, 0.3);
+.input-field-container:focus-within {
+  background: #ffffff;
+  border-color: #ffb5da;
+  box-shadow: 0 0 0 3px rgba(255, 181, 218, 0.2);
 }
 
-.input-area button {
-  padding: 12px 28px;
+/* Скрепка */
+.input-attach-btn {
+  background: none;
   border: none;
-  border-radius: 60px;
-  background: rgba(126, 184, 255, 0.2);
-  color: white;
-  font-weight: 500;
+  color: #c5b8ce;
   cursor: pointer;
-  transition: 0.2s;
+  padding: 6px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
 }
-.input-area button:hover {
-  background: rgba(126, 184, 255, 0.35);
+.input-attach-btn svg { width: 18px; height: 18px; }
+.input-attach-btn:hover {
+  color: #ff6cb7;
+  background: rgba(255, 108, 183, 0.08);
 }
+
+.input-field-container input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: #3d3545;
+  font-size: 14px;
+  padding: 10px 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.input-field-container input::placeholder {
+  color: #c5b8ce;
+}
+
+/* Кнопка отправки */
+.input-send-btn {
+  background: linear-gradient(135deg, #ffa6d5, #ff6cb7);
+  border: none;
+  color: #ffffff;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 4px 10px rgba(255, 108, 183, 0.3);
+}
+
+.input-send-btn svg {
+  width: 16px;
+  height: 16px;
+  transform: translate(-1px, 1px);
+}
+
+.input-send-btn:hover:not(:disabled) {
+  transform: scale(1.06) translateY(-1px);
+  box-shadow: 0 6px 16px rgba(255, 108, 183, 0.4);
+}
+
+.input-send-btn:disabled {
+  background: #ece8f0;
+  color: #c5b8ce;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Подключаем жирный округлый 3D-шрифт для текста */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap');
+
+/* ===== SKY WELCOME (3D REVOLUTION) ===== */
+
+.welcome-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  /* Нежный рассветный градиент неба */
+  background: linear-gradient(180deg, #e4cbf9 0%, #fbcce5 50%, #cbfced 100%);
+}
+
+/* Огромные движущиеся световые сферы для придания глубины небу */
+.sky-orb {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  filter: blur(80px);
+  z-index: 1;
+}
+.orb-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255,231,166,0.6) 0%, rgba(255,255,255,0) 70%);
+  top: -10%;
+  right: -10%;
+  animation: driftLight 15s infinite ease-in-out alternate;
+}
+.orb-2 {
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(255,173,222,0.5) 0%, rgba(255,255,255,0) 70%);
+  bottom: -15%;
+  left: -10%;
+  animation: driftLight 20s infinite ease-in-out alternate-reverse;
+}
+
+/* === МНОГОСЛОЙНЫЕ ОБЛАКА ИЗ СЛАДКОЙ ВАТЫ === */
+.cotton-cloud {
+  position: absolute;
+  z-index: 2;
+  filter: drop-shadow(0 20px 30px rgba(180, 130, 170, 0.25));
+}
+.cloud-left {
+  top: 15%;
+  left: -5%;
+  animation: floatCloudGroup 12s infinite ease-in-out;
+}
+.cloud-right {
+  bottom: 20%;
+  right: -8%;
+  transform: scale(1.2);
+  animation: floatCloudGroup 16s infinite ease-in-out reverse;
+}
+
+/* Составные части зефирного облака */
+.puff {
+  position: absolute;
+  background: radial-gradient(circle at 40% 30%, #ffffff 0%, #fff0f7 55%, #edd2f5 100%);
+  border-radius: 50%;
+}
+.puff-1 { width: 180px; height: 180px; position: relative; z-index: 2; }
+.puff-2 { width: 140px; height: 140px; top: 30px; left: -70px; z-index: 1; }
+.puff-3 { width: 150px; height: 150px; top: 20px; right: -80px; z-index: 1; }
+
+
+/* === ГИПЕРРЕАЛИСТИЧНЫЙ 3D ПУЗЫРЬ ЖВАЧКИ === */
+.bubblegum-wrapper {
+  perspective: 1000px;
+  z-index: 10;
+  margin-bottom: 35px;
+}
+
+.bubblegum-sphere {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Сложный 3D-градиент сферы */
+  background: radial-gradient(circle at 35% 35%, 
+    rgba(255, 255, 255, 0.75) 0%, 
+    rgba(255, 206, 236, 0.4) 40%, 
+    rgba(216, 150, 243, 0.45) 75%, 
+    rgba(255, 94, 182, 0.2) 100%
+  );
+  /* Многослойные глубокие внутренние и внешние 3D-тени */
+  box-shadow: 
+    inset 0 15px 25px rgba(255, 255, 255, 0.8),
+    inset 0 -20px 40px rgba(162, 59, 187, 0.35),
+    inset -10px 0 30px rgba(255, 107, 181, 0.25),
+    0 30px 60px rgba(239, 126, 194, 0.45),
+    0 10px 20px rgba(142, 92, 219, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  /* Анимация желеобразного покачивания и изменения формы */
+  animation: bubbleWobble 6s ease-in-out infinite;
+}
+
+/* Интенсивный глянцевый блик сверху */
+.lens-flare {
+  position: absolute;
+  top: 20px;
+  left: 50px;
+  width: 75px;
+  height: 35px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 100%);
+  border-radius: 50%;
+  transform: rotate(-28deg);
+  filter: blur(0.5px);
+}
+
+/* Мягкий нижний неоновый отсвет */
+.lens-glow {
+  position: absolute;
+  bottom: 20px;
+  right: 50px;
+  width: 60px;
+  height: 25px;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  transform: rotate(-15deg);
+  filter: blur(2px);
+}
+
+
+/* === ЗЕФИРНЫЙ ОБЪЕМНЫЙ ТЕКСТ "SKY" (3D ГЕЛЬ) === */
+.jelly-text {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 88px;
+  color: #ff57b1;
+  margin: 0;
+  padding-bottom: 5px;
+  user-select: none;
+  z-index: 5;
+  /* Каскадный эффект выдавливания 3D-пластика/желе */
+  text-shadow: 
+    0 2px 0 #f0439e, 
+    0 4px 0 #d9368b, 
+    0 6px 0 #c22b79, 
+    0 8px 0 #ab2068,
+    0 10px 15px rgba(160, 24, 92, 0.4),
+    0 15px 30px rgba(0, 0, 0, 0.15),
+    inset 0 3px 5px rgba(255,255,255,0.6);
+  /* Легкий наклон для динамики 3D рендера */
+  transform: rotate(-4deg) skewX(-2deg);
+}
+
+
+/* === КОНТЕНТ И КНОПКИ === */
+.welcome-content {
+  text-align: center;
+  z-index: 10;
+  animation: fadeInUp 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+.welcome-title {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 34px;
+  color: #ffffff;
+  margin-bottom: 12px;
+  text-shadow: 0 4px 15px rgba(121, 62, 137, 0.35);
+}
+
+.welcome-subtitle {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 40px;
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.4;
+  text-shadow: 0 2px 8px rgba(121, 62, 137, 0.25);
+}
+
+.welcome-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 290px;
+  margin: 0 auto;
+}
+
+.welcome-buttons button {
+  width: 100%;
+  padding: 17px 0;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.login-btn {
+  background: linear-gradient(135deg, #ffa6d5 0%, #ff6cb7 100%);
+  color: #ffffff;
+  box-shadow: 
+    0 10px 25px rgba(255, 108, 183, 0.45),
+    0 4px 0 #e04b96; /* Эффект 3D-толщины у кнопки */
+}
+.login-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 18px 35px rgba(255, 108, 183, 0.6),
+    0 5px 0 #e04b96;
+}
+
+.register-btn {
+  background: linear-gradient(135deg, #96f7dc 0%, #5ce2c0 100%);
+  color: #113f33;
+  box-shadow: 
+    0 10px 25px rgba(92, 226, 192, 0.45),
+    0 4px 0 #3cbfa0;
+}
+.register-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 18px 35px rgba(92, 226, 192, 0.6),
+    0 5px 0 #3cbfa0;
+}
+.welcome-buttons button:active {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+
+/* === СЛОЖНЫЕ КИНЕМАТИЧЕСКИЕ АНИМАЦИИ === */
+
+/* Эффект жидкого желе/жвачки для пузыря (меняет округлость углов по кругу) */
+@keyframes bubbleWobble {
+  0%, 100% {
+    border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+    transform: translateY(0px) scale(1);
+  }
+  33% {
+    border-radius: 53% 47% 52% 48% / 48% 53% 47% 52%;
+    transform: translateY(-10px) scale(1.02) rotate(1deg);
+  }
+  66% {
+    border-radius: 47% 53% 48% 52% / 52% 47% 53% 47%;
+    transform: translateY(4px) scale(0.99) rotate(-1deg);
+  }
+}
+
+/* Дрейф источников света */
+@keyframes driftLight {
+  0% { transform: translate(0px, 0px) rotate(0deg); }
+  100% { transform: translate(40px, 30px) rotate(10deg); }
+}
+
+/* Органическое покачивание облачных масс */
+@keyframes floatCloudGroup {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  50% { transform: translateY(-12px) translateX(15px); }
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(35px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== PREMIUM EURO MINIMALIST AUTH FORMS ===== */
+
+/* Контейнер на весь экран жестко изолирует форму от синего бэкграунда */
+.auth-screen-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffd6ea 0%, #fff3fb 45%, #d8fff4 100%) !important;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* Чистая премиальная карточка без лишнего визуального шума */
+.sky-form-panel {
+  background: rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  padding: 40px 35px;
+  width: 360px;
+  box-shadow: 0 15px 35px rgba(221, 185, 206, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* Четкий фиксированный отступ между логическими блоками */
+}
+
+.sky-form-panel h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #443e4a;
+  margin: 0;
+  padding: 0;
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+
+/* Управляет структурой полей, исключая слипание элементов */
+.sky-form-panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Современные аккуратные прямоугольные инпуты с мягкими углами */
+.sky-form-panel input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 15px;
+  color: #333333;
+  outline: none;
+  margin: 0;
+  transition: all 0.2s ease;
+}
+
+.sky-form-panel input::placeholder {
+  color: #9c95a6;
+}
+
+.sky-form-panel input:focus {
+  border-color: #ffb5da;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 181, 218, 0.3);
+}
+
+/* Элегантные плоские кнопки без громоздких теней */
+.sky-form-btn {
+  width: 100%;
+  padding: 14px 0;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: all 0.2s ease;
+}
+
+.sky-form-btn:active {
+  transform: scale(0.98);
+}
+
+.sky-form-btn:disabled {
+  background: #e0e0e0 !important;
+  color: #a6a6a6 !important;
+  box-shadow: none !important;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Изящный пастельно-розовый для кнопки входа */
+.btn-login-submit {
+  background-color: #ffb5da;
+  color: #ffffff;
+}
+.btn-login-submit:hover {
+  background-color: #fab0d5;
+}
+
+/* Изящный пастельно-мятный для кнопки регистрации */
+.btn-register-submit {
+  background-color: #9beed5;
+  color: #20473c;
+}
+.btn-register-submit:hover {
+  background-color: #8be0c7;
+}
+
+/* Ссылка внизу */
+.auth-switch-desc {
+  font-size: 13.5px;
+  color: #6e6678;
+  margin: 0;
+  text-align: center;
+}
+
+.auth-switch-link {
+  background: none;
+  border: none;
+  color: #ff8ca5;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 6px;
+  font-size: 13.5px;
+}
+
+.auth-switch-link:hover {
+  text-decoration: underline;
+  color: #ed6f8a;
+}
+
+/* Блок вывода ошибок */
+.sky-error-message {
+  color: #eb4d70;
+  background: rgba(235, 77, 112, 0.06);
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-top: 6px;
+  font-weight: 500;
+  text-align: center;
+}
+

@@ -38,31 +38,38 @@ function Register({ onRegisterSuccess, onSwitchToLogin }: RegisterProps) {
   };
 
   return (
-    <div className="glass-panel">
-      <h1>📝 Регистрация</h1>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          placeholder="Придумайте ник"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          required
-        />
-        <input
-          type="password"
-          placeholder="Пароль"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-        <button type="submit" disabled={loading}>
-          {loading ? 'Загрузка...' : 'Зарегистрироваться'}
-        </button>
-        {error && <p className="error-message">{error}</p>}
-      </form>
-      <p style={{ marginTop: 16, opacity: 0.7 }}>
-        Уже есть аккаунт? <a href="#" onClick={(e) => { e.preventDefault(); onSwitchToLogin(); }}>Войти</a>
-      </p>
+    <div className="auth-screen-container">
+      <div className="sky-form-panel">
+        <h1>Регистрация</h1>
+        
+        <form onSubmit={handleSubmit}>
+          <input
+            type="text"
+            placeholder="Придумайте никнейм"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            required
+          />
+          <input
+            type="password"
+            placeholder="Придумайте пароль"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <button type="submit" className="sky-form-btn btn-register-submit" disabled={loading}>
+            {loading ? 'Создание...' : 'Зарегистрироваться'}
+          </button>
+          {error && <p className="sky-error-message">{error}</p>}
+        </form>
+
+        <p className="auth-switch-desc">
+          Уже есть аккаунт?
+          <button type="button" className="auth-switch-link" onClick={onSwitchToLogin}>
+            Войти
+          </button>
+        </p>
+      </div>
     </div>
   );
 }

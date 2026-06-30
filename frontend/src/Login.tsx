@@ -38,31 +38,38 @@ function Login({ onLoginSuccess, onSwitchToRegister }: LoginProps) {
   };
 
   return (
-    <div className="glass-panel">
-      <h1>🔐 Вход</h1>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          placeholder="Ваш ник"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          required
-        />
-        <input
-          type="password"
-          placeholder="Пароль"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-        <button type="submit" disabled={loading}>
-          {loading ? 'Загрузка...' : 'Войти'}
-        </button>
-        {error && <p className="error-message">{error}</p>}
-      </form>
-      <p style={{ marginTop: 16, opacity: 0.7 }}>
-        Нет аккаунта? <a href="#" onClick={(e) => { e.preventDefault(); onSwitchToRegister(); }}>Зарегистрироваться</a>
-      </p>
+    <div className="auth-screen-container">
+      <div className="sky-form-panel">
+        <h1>Вход в систему</h1>
+        
+        <form onSubmit={handleSubmit}>
+          <input
+            type="text"
+            placeholder="Никнейм"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            required
+          />
+          <input
+            type="password"
+            placeholder="Пароль"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <button type="submit" className="sky-form-btn btn-login-submit" disabled={loading}>
+            {loading ? 'Загрузка...' : 'Войти'}
+          </button>
+          {error && <p className="sky-error-message">{error}</p>}
+        </form>
+        
+        <p className="auth-switch-desc">
+          Ещё нет аккаунта?
+          <button type="button" className="auth-switch-link" onClick={onSwitchToRegister}>
+            Создать аккаунт
+          </button>
+        </p>
+      </div>
     </div>
   );
 }
